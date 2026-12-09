@@ -180,6 +180,16 @@ h2 {
   overflow-wrap: anywhere;
 }
 
+.history-filter {
+  max-width: 14rem;
+  margin-bottom: 1rem;
+}
+
+.filter-empty {
+  margin: 0;
+  color: #5c6678;
+}
+
 .hide {
   display: none;
 }
