@@ -1,0 +1,437 @@
+{
+ "agentRuns": [
+  {
+   "agent": "sdlc-requirement-analyst",
+   "outputs": [
+    "requirements.md"
+   ],
+   "stage": "requirements",
+   "status": "Completed"
+  },
+  {
+   "agent": "sdlc-architecture-agent",
+   "outputs": [
+    "architecture.md v1, v2, v3"
+   ],
+   "stage": "architecture",
+   "status": "Completed"
+  },
+  {
+   "agent": "sdlc-design-review-agent",
+   "outputs": [
+    "design-review.md sections 1-13"
+   ],
+   "stage": "design-review",
+   "status": "Completed"
+  },
+  {
+   "agent": "sdlc-implementation-planner",
+   "outputs": [
+    "AgentOutput/KAN-4/impl-plan.md (51751 bytes)"
+   ],
+   "stage": "implementation-planning",
+   "status": "Completed"
+  },
+  {
+   "agent": "sdlc-implementation-agent",
+   "inputs": [
+    "impl-plan.md T-001, T-002 (Batch A only)",
+    "architecture.md v3",
+    "decisions OD-1/2/4/5/6"
+   ],
+   "outputs": [
+    "AgentOutput/KAN-4/batch-a/index.html",
+    "AgentOutput/KAN-4/batch-a/styles.css",
+    "AgentOutput/KAN-4/batch-a/batch-a.diff (1020 bytes)",
+    "AgentOutput/KAN-4/implementation-notes.md (Batch A section)"
+   ],
+   "resume": "Batch A patch prepared, approved by user, and committed by the orchestrator at user's explicit authorization (2026-12-09).",
+   "stage": "implementation (Batch A: T-001, T-002)",
+   "status": "Completed (committed to feature/KAN-4; verification pending)"
+  },
+  {
+   "agent": "sdlc-implementation-agent",
+   "inputs": [
+    "impl-plan.md T-003..T-006",
+    "architecture.md v3 sections 4.1-4.5",
+    "current script.js blob 45caaf84"
+   ],
+   "outputs": [
+    "AgentOutput/KAN-4/batch-b/script.js (17615 bytes)",
+    "AgentOutput/KAN-4/batch-b/batch-b.diff (4874 bytes)",
+    "implementation-notes.md Batch B section"
+   ],
+   "resume": "Prepared in workspace only; no repository write by the specialist.",
+   "stage": "implementation (Batch B: T-003..T-006 preparation)",
+   "status": "Completed"
+  },
+  {
+   "agent": "orchestrator",
+   "outputs": [
+    "commit 90d61157eb333816cf241a8ab252a74fda4f6018 on feature/KAN-4 (script.js only)"
+   ],
+   "resume": "Batch B applied via GitHub git-data API (blob, tree, commit, fast-forward ref update) under the user's Batch B authorization. Read back and compared. Awaiting user review; Batch C not authorized.",
+   "stage": "implementation (Batch B: review and apply)",
+   "status": "Completed (applied; verification pending)"
+  },
+  {
+   "agent": "sdlc-implementation-agent",
+   "inputs": [
+    "impl-plan.md T-007..T-015",
+    "architecture.md v3 section 10 (H-1..H-7, NT-1..NT-16)",
+    "tests/app.test.cjs on feature/KAN-4 @ 90d6115",
+    "script.js b259bc18"
+   ],
+   "outputs": [
+    "AgentOutput/KAN-4/batch-c/app.test.cjs (38451 bytes, blob 61ae0b40)",
+    "AgentOutput/KAN-4/batch-c/batch-c.diff (24771 bytes)",
+    "implementation-notes.md Batch C (prepared, not applied) section"
+   ],
+   "resume": "Batch C committed by the orchestrator at the user's explicit authorization (tests/app.test.cjs only).",
+   "stage": "implementation (Batch C: T-007..T-015 preparation)",
+   "status": "Completed (committed to feature/KAN-4; tests not run)"
+  },
+  {
+   "agent": "orchestrator",
+   "outputs": [
+    "commit bb8222f97f1b937e8c141a38f7f0f1608a7477d6 on feature/KAN-4 (tests/app.test.cjs only)"
+   ],
+   "resume": "Committed via git-data API (blob, tree on the Batch B tree, commit, fast-forward ref, force false). Read back at the commit SHA and on the branch: blob 61ae0b40 equals the approved file. Awaiting the user's independent test run.",
+   "stage": "implementation (Batch C: commit)",
+   "status": "Completed (committed; tests not run)"
+  },
+  {
+   "agent": "orchestrator",
+   "outputs": [
+    "testRuns[0] in this checkpoint",
+    "implementation-notes.md section 'Independent test run'"
+   ],
+   "resume": "Recorded as executed by the user's assistant outside CodeMie.",
+   "stage": "implementation (record independent test run)",
+   "status": "Completed"
+  },
+  {
+   "agent": "sdlc-code-review-agent",
+   "inputs": [
+    "compare main...feature/KAN-4 @ bb8222f",
+    "requirements.md",
+    "architecture.md v3 (T-016 applied)",
+    "impl-plan.md",
+    "user-reported test run 31/31"
+   ],
+   "outputs": [
+    "AgentOutput/KAN-4/code-review.md (28020 bytes)"
+   ],
+   "resume": "Present findings; await approval of Code Review completion and of any fix scope before Verification. Reviewer did no repository write; branch head re-checked at bb8222f after the review.",
+   "stage": "code-review",
+   "status": "Completed (draft findings returned)"
+  },
+  {
+   "agent": "sdlc-verification-agent",
+   "inputs": [
+    "requirements.md",
+    "architecture.md v3 (T-016 applied)",
+    "impl-plan.md",
+    "code-review.md",
+    "feature/KAN-4 @ bb8222f",
+    "user-reported test run"
+   ],
+   "outputs": [
+    "AgentOutput/KAN-4/verification-report.md (67666 bytes, sections 0-15)"
+   ],
+   "resume": "First run ended at section 8.4 (step limit; parallel edits had raced). A continuation run wrote sections 9-15 sequentially. Orchestrator checked: no continue marker, T-001..T-019, FR-001..FR-012, NFR-001..NFR-005, M-1..M-10, R-1, R-2 all present; verifier ran no tests. Present report; await approval.",
+   "stage": "verification",
+   "status": "Completed (draft report returned after one continuation run)"
+  },
+  {
+   "agent": "sdlc-pr-agent",
+   "inputs": [
+    "verification-report.md",
+    "code-review.md",
+    "implementation-notes.md",
+    "requirements.md",
+    "feature/KAN-4 @ bb8222f vs main"
+   ],
+   "outputs": [
+    "AgentOutput/KAN-4/pr-summary.md (18162 bytes)"
+   ],
+   "resume": "Draft only. Present to the user; no commit, push, label creation or PR creation is authorized.",
+   "stage": "pull-request (draft only)",
+   "status": "Completed (draft returned)"
+  }
+ ],
+ "authorizations": {
+  "T016": "Approved and applied in the workspace 2026-12-09; NOT committed (commit decision deferred to PR preparation)",
+  "batchA_commit": "Performed 2026-12-09: 1d50eda (index.html), bab3b26 (styles.css)",
+  "batchB_T003_T006": "Granted 2026-12-09 with conditions (review diff vs architecture first; no unrelated changes; do not amend Batch A commits; read back and compare). PERFORMED: commit 90d6115.",
+  "batchC_T007_T015": "Performed (prepared, reviewed by user, committed)",
+  "batchC_commit": "Performed 2026-12-09 at the user's explicit authorization: tests/app.test.cjs only, one commit bb8222f.",
+  "codeReview": "Granted (Stage 6 only)",
+  "commit": "Not granted for AgentOutput artifacts",
+  "otherPush": "Not granted (no other files pushed)",
+  "pullRequest": "Not granted",
+  "push": "No push beyond the authorized feature/KAN-4 branch writes",
+  "stage6CodeReview": "Granted 2026-12-09: run code-review specialist against feature/KAN-4 vs main at bb8222f; no production changes, no commit, no PR; present findings and stop",
+  "stage7Verification": "Granted 2026-12-09: run verification, present report and stop; no commit, push or PR",
+  "stage8Actions": "NOT granted: no commit of AgentOutput files, no push, no label creation, no PR creation",
+  "stage8Draft": "Granted 2026-12-09: prepare the PR DRAFT only (title with [AI-generated], 5-section description, changelog, branches, exact file list) and stop",
+  "stage8PullRequest": "Not granted",
+  "stage8_a_label": "Performed 2026-12-09: label ai-generated created (id 13408187394, color ededed)",
+  "stage8_b_commit": "Authorized; NOT performed (see blocker)",
+  "stage8_c_push": "Authorized; NOT performed (depends on b)",
+  "stage8_d_pr": "Authorized; NOT performed (depends on b and c). Marker check: title prefix can be applied; label now exists.",
+  "t016DocEdit": "Scope approved (OD-2); execution deferred, needs separate authorization"
+ },
+ "branchPreflight": {
+  "mainHeadSha": "521fc3f53107d26394461d9ec63ea4efaf1aaddf",
+  "newBranchCreated": false,
+  "note": "GitHub API only; no local clone or terminal. Local worktree cleanliness: Not Verified.",
+  "repository": "unnathiraju/unncodemie",
+  "sourceBranch": "feature/KAN-4",
+  "sourceBranchHeadSha": "bb8222f97f1b937e8c141a38f7f0f1608a7477d6 (re-read after verification: unchanged; main unchanged at 521fc3f)",
+  "sourceBranchStatus": "ahead of main by 4 commits, behind by 0; compare lists exactly index.html (+8), script.js (+80/-8), styles.css (+10), tests/app.test.cjs (+544/-1)",
+  "targetBranch": "main"
+ },
+ "commits": [
+  {
+   "blobSha": "9124ee2649428261489a631c1a55424692a72fb1",
+   "file": "index.html",
+   "message": "KAN-4: add history filter markup (T-001)",
+   "sha": "1d50eda6fc5c4fb1b43733cc817360b4de61bdf7",
+   "signature": "unsigned",
+   "trailer": "Co-Authored-By: CodeMie Assistant <noreply@epam.com>"
+  },
+  {
+   "blobSha": "99d01470e4d8e01a4783ce58a5fba6cf18e20211",
+   "file": "styles.css",
+   "message": "KAN-4: add history filter styles before .hide (T-002)",
+   "sha": "bab3b26e2f850bd508431d8c0748c2e078b10570",
+   "signature": "unsigned",
+   "trailer": "Co-Authored-By: CodeMie Assistant <noreply@epam.com>"
+  },
+  {
+   "blobSha": "b259bc18bedf2651c423194055dbaeb08607b7ba",
+   "file": "script.js",
+   "message": "KAN-4: add filter state, render split, change handler and load integration (T-003..T-006)",
+   "parent": "bab3b26e2f850bd508431d8c0748c2e078b10570",
+   "sha": "90d61157eb333816cf241a8ab252a74fda4f6018",
+   "signature": "unsigned",
+   "trailer": "Co-Authored-By: CodeMie Assistant <noreply@epam.com>"
+  },
+  {
+   "blobSha": "61ae0b40e6d37b113f1e388c2e23bb2aeaa0bc26",
+   "file": "tests/app.test.cjs",
+   "message": "KAN-4: add filter tests and harness changes (T-007..T-015)",
+   "parent": "90d61157eb333816cf241a8ab252a74fda4f6018",
+   "sha": "bb8222f97f1b937e8c141a38f7f0f1608a7477d6",
+   "signature": "unsigned",
+   "trailer": "Co-Authored-By: CodeMie Assistant <noreply@epam.com>"
+  }
+ ],
+ "context": {
+  "implementationChoice": "Keep current context (user decision 2026-12-09)",
+  "keptThroughPlanning": true
+ },
+ "currentStage": "Pull Request (draft)",
+ "decisions": {
+  "OD-1": "Accept DR-021: activeFilter is set before renderHistory (as implemented in loadTransactions and the change handler); validation assumption: renderHistory can throw only if stored-data invariants (isStoredTransaction) are violated. script.js has no code comments, so the rationale is recorded in implementation-notes.md only. No architecture amendment.",
+  "OD-2": "T-016 scope approved (DR-023 wording only); execution deferred",
+  "OD-4": "Approved: failure-path assertion inside existing NT-13; inventory stays 15+16=31",
+  "OD-5": "Approved: explicit selected on All option (committed in index.html); NT-2 to cover; runtime state consistency in Batch B",
+  "OD-6": "Superseded for Batch A by user's 2026-12-09 instruction to commit via Git toolkit update_file; no local clone needed. Applies to Batch A only.",
+  "U-1": "Stale v3 revision-history row corrected (status wording only). Historical limitation remains: no copy of the reviewed 71684-byte baseline; discrepancy explained by arithmetic only.",
+  "U-2": "RESOLVED by user statement: AgentOutput/ is intentionally tracked in this repo and the CLAUDE.md line is stale. Not independently verified by orchestrator (.gitignore on feature/KAN-4 is '.claude/' only, consistent with the statement). CLAUDE.md fix not in scope; AgentOutput files not committed.",
+  "batchB_approval": "Batch B approved by user 2026-12-09; getTransactionFilter helper kept.",
+  "testCommand": "Use `node --test tests/app.test.cjs`. Do NOT use `node --test tests/` (fails on Node 24 with MODULE_NOT_FOUND). Supersedes the command named in earlier artifacts.",
+  "userReportedTestEvidence": "User reports running node --test tests/app.test.cjs on feature/KAN-4 @ 90d6115: 15 of 15 passing (same as main) and node --check script.js OK. Reported by the user; not executed or verified by the orchestrator."
+ },
+ "excludedFromCommit": [
+  "AgentOutput/KAN-4/batch-a/",
+  "AgentOutput/KAN-4/batch-b/",
+  "AgentOutput/KAN-4/batch-c/",
+  "AgentOutput/KAN-4/t016/",
+  "workspace helper files (script.py, u1_check.py, .stderr, ...)"
+ ],
+ "issue": {
+  "branch": "feature/KAN-4",
+  "key": "KAN-4",
+  "title": "Filter transactions by type"
+ },
+ "nextAction": "Awaiting user decision on how to commit the 9 artifacts (see report). No PR exists. No merge.",
+ "plannedCommitFiles": [
+  "AgentOutput/KAN-4/requirements.md",
+  "AgentOutput/KAN-4/architecture.md",
+  "AgentOutput/KAN-4/design-review.md",
+  "AgentOutput/KAN-4/impl-plan.md",
+  "AgentOutput/KAN-4/implementation-notes.md",
+  "AgentOutput/KAN-4/code-review.md",
+  "AgentOutput/KAN-4/verification-report.md",
+  "AgentOutput/KAN-4/pr-summary.md",
+  "AgentOutput/KAN-4/workflow-session.json"
+ ],
+ "schemaVersion": 1,
+ "stages": {
+  "architecture": {
+   "approval": "v3 Approved",
+   "artifact": "AgentOutput/KAN-4/architecture.md",
+   "bytes": 72029,
+   "status": "Passed"
+  },
+  "code-review": {
+   "approval": "Code Review approved as complete by the user 2026-12-09",
+   "artifact": "AgentOutput/KAN-4/code-review.md",
+   "dispositions": {
+    "CR-001": "Accepted as Open; no fix now; list as known limitation in PR",
+    "CR-002": "Accepted as Open; no fix now; list as known limitation in PR",
+    "CR-003/004/006/007/012": "Info; acknowledged, no action (CR-007 = accepted DR-021)",
+    "CR-005": "Accepted as Open; no fix now; list as known limitation in PR",
+    "CR-008": "AgentOutput/ is intentionally tracked; .gitignore correct; CLAUDE.md stale; no change; note in PR",
+    "CR-009": "CLAUDE.md and NFR-003 cite `node --test tests/` (fails on Node 24); leave them; PR cites `node --test tests/app.test.cjs`",
+    "CR-010": "User creates the ai-generated label before Stage 8; orchestrator must NOT create it",
+    "CR-011": "Carried to Verification and the PR: only workflow is Documentation sync, runs no tests; CI Not Verified until the user adds a test workflow"
+   },
+   "findings": "0 Critical, 0 High, 0 Medium, 5 Low (CR-001, 002, 005, 008, 010), 7 Info (CR-003, 004, 006, 007, 009, 011, 012); no blockers",
+   "number": 6,
+   "reviewedHead": "bb8222f97f1b937e8c141a38f7f0f1608a7477d6 (re-checked unchanged after review)",
+   "status": "Passed",
+   "testEvidence": "User-reported independent run at bb8222f (31/31 pass; node --check OK on tests/app.test.cjs and script.js), run outside CodeMie; not executed by the reviewer or orchestrator"
+  },
+  "design-review": {
+   "acceptedRisks": [
+    "R-1/DR-002",
+    "R-2/DR-003"
+   ],
+   "approval": "Complete",
+   "artifact": "AgentOutput/KAN-4/design-review.md",
+   "deferredFindings": [
+    "DR-009",
+    "DR-014"
+   ],
+   "manualChecksRequiredAtVerification": [
+    "M-1..M-10",
+    "M-7",
+    "M-8"
+   ],
+   "number": 3,
+   "status": "Passed"
+  },
+  "implementation": {
+   "approval": "Stage 5 approved as complete by the user 2026-12-09 (Batches A, B and C approved and committed).",
+   "artifact": "AgentOutput/KAN-4/implementation-notes.md",
+   "batchA": "Committed to feature/KAN-4 (1d50eda, bab3b26). Remote files read back: blob SHAs match workspace files and compare diff for main...feature/KAN-4 equals batch-a.diff hunks (index.html +8, styles.css +10, nothing else). Still Not Verified: existing tests and 31-test inventory (not run), computed style/visuals (M-8), full architecture-to-implementation comparison, working-tree status of any local clone.",
+   "batchB": "Committed to feature/KAN-4 as 90d6115. Read-back: remote script.js blob b259bc18 equals the proposed file; reversing batch-b.diff on it reproduces the original blob 45caaf84 (15345 bytes); GitHub compare main...feature/KAN-4 lists only index.html, script.js, styles.css. Existing tests may be incompatible until Batch C; NOT RUN, Not Verified. No test was suppressed, weakened or removed.",
+   "batchC": "Committed as bb8222f. tests/app.test.cjs blob 61ae0b40 (38451 bytes), read back at the commit SHA and on the branch: equal to the approved file. Static count 15 existing + 16 new = 31 test() calls. NOT RUN by the orchestrator. Syntax Not Verified (no node --check available). User will supply an independent run of `node --test tests/app.test.cjs`.",
+   "notVerified": [
+    "browser behaviour, M-7, M-8 and the other manual checks M-1..M-10",
+    "full architecture-to-implementation conformance (Code Review / Verification)",
+    "local git status"
+   ],
+   "number": 5,
+   "status": "Passed",
+   "verification": "node --check (tests, script) OK; node --test tests/app.test.cjs: 31 tests, 31 pass, 0 fail at bb8222f. Run by the user's assistant outside CodeMie, not by the orchestrator."
+  },
+  "implementation-planning": {
+   "approval": "Approved with decisions (2026-12-09)",
+   "artifact": "AgentOutput/KAN-4/impl-plan.md",
+   "number": 4,
+   "status": "Passed"
+  },
+  "pull-request": {
+   "approval": "PR draft approved by the user 2026-12-09: title '[AI-generated] KAN-4: Filter transactions by type', feature/KAN-4 into main, regular PR, no reviewers, changelog in PR description only, 9 artifact files included",
+   "artifact": "AgentOutput/KAN-4/pr-summary.md",
+   "blocker": "The Git toolkit accepts file content only inline, so committing the 9 files means re-sending about 381748 bytes of text through the conversation. Large files come back truncated when read, so a faithful, verifiable copy cannot be guaranteed. Nothing partial was committed.",
+   "manualChecks": "User message left the M-7/M-8 choice as an unselected template; treated as 'did not run'; M-1..M-10 remain Not Verified",
+   "number": 8,
+   "prTitle": "[AI-generated] KAN-4: Filter transactions by type",
+   "prechecks": {
+    "aiGeneratedLabel": "does not exist in repo (labels: accessibility, bug, documentation, duplicate, enhancement, good first issue, help wanted, invalid, question, wontfix)",
+    "changelogFile": "Not Found",
+    "compare": "ahead 4, behind 0, 4 files, +642/-9",
+    "existingPR": "none found (read-only)"
+   },
+   "status": "Blocked (label created; commit/push/PR not performed)"
+  },
+  "requirements": {
+   "approval": "Approved",
+   "artifact": "AgentOutput/KAN-4/requirements.md",
+   "number": 1,
+   "status": "Passed"
+  },
+  "verification": {
+   "approval": "Verification report approved as written by the user 2026-12-09",
+   "artifact": "AgentOutput/KAN-4/verification-report.md",
+   "ci": "Not Verified (only workflow is Documentation sync; runs no tests)",
+   "decisions": {
+    "PR known limitations": "R-1, R-2, DR-009, DR-014 (plus CR-001, CR-002, CR-005, CR-008, CR-009, CR-011) go into the PR",
+    "VR-001": "Accepted: proceed with M-1..M-10 listed as Not Verified/outstanding. The user's message contained only a bracketed template line about M-7/M-8; it was NOT treated as a reported result. M-7 and M-8 stay Not Verified.",
+    "VR-002/VR-003": "Accepted as Open; CI stays Not Verified",
+    "VR-004": "User will authorize the orchestrator to create the ai-generated label in the final Stage 8 authorization; not authorized now",
+    "VR-005/VR-006": "Acknowledged"
+   },
+   "findings": {
+    "VR-001": "Medium, manual checks M-1..M-10 outstanding; human decides whether Verification may complete without them. Open",
+    "VR-002": "Low, test run is user-reported; raw console output not supplied. Open",
+    "VR-003": "Low, no CI job runs the tests. Open",
+    "VR-004": "Low, ai-generated label missing; the user creates it before Stage 8. Open",
+    "VR-005": "Info, AgentOutput artifacts and T-016 edit not committed; CLAUDE.md test command stale. Open",
+    "VR-006": "Info, branch protection unreadable (HTTP 403). Not Verified"
+   },
+   "manualChecks": "M-1..M-10 incl. M-7 and M-8: Not Verified / outstanding; not reported by the user",
+   "mustCarry": [
+    "R-1 in the Verification report and the PR",
+    "CR-011 CI not run: Not Verified",
+    "M-7, M-8 and M-1..M-10 Not Verified/outstanding unless the user reports them",
+    "CR-001, CR-002, CR-005 as known limitations in the PR",
+    "CR-008 and CR-009 notes in the PR",
+    "plan-conformance comparison of architecture.md and impl-plan.md against the branch"
+   ],
+   "number": 7,
+   "status": "Passed",
+   "testEvidence": "User-reported run outside CodeMie at bb8222f: node --check OK on tests/app.test.cjs and script.js; node --test tests/app.test.cjs 31 tests, 31 pass, 0 fail. Not executed by the verifier or orchestrator.",
+   "testInventory": "15 existing + 16 new = 31; 31 pass at bb8222f per the user's independent run. Manual checks still outstanding.",
+   "verdict": "Verified for automated and static scope; manual checks M-1..M-10 and CI Not Verified; 0 Failed; no blockers"
+  }
+ },
+ "t016": {
+  "approvedBy": "user 2026-12-09",
+  "bytesAfter": 72307,
+  "bytesBefore": 72029,
+  "commitDecision": "Deferred by the user to PR preparation, together with all other AgentOutput/KAN-4 artifacts",
+  "committed": false,
+  "lines": [
+   94,
+   96,
+   100,
+   305
+  ],
+  "od3": "Other stale status text left alone by user decision",
+  "status": "Applied to architecture.md in the workspace (not committed)"
+ },
+ "testRuns": [
+  {
+   "branch": "feature/KAN-4",
+   "commands": [
+    {
+     "command": "node --check tests/app.test.cjs",
+     "result": "OK"
+    },
+    {
+     "command": "node --check script.js",
+     "result": "OK"
+    },
+    {
+     "command": "node --test tests/app.test.cjs",
+     "result": "tests 31, pass 31, fail 0 (15 existing + 16 new, none skipped)"
+    }
+   ],
+   "commit": "bb8222f97f1b937e8c141a38f7f0f1608a7477d6",
+   "environment": "fresh clone",
+   "executedAt": "reported 2026-12-09",
+   "limits": "Static checks and unit/integration tests against the fake DOM only. Browser behaviour, M-7, M-8 and the other manual checks M-1..M-10 are NOT covered and remain outstanding.",
+   "runBy": "the user's assistant outside CodeMie (reported by the user; not executed by the orchestrator)",
+   "status": "Passed (as reported by the user)"
+  }
+ ],
+ "updatedAt": "2026-12-09T15:10:00Z",
+ "workflowStatus": "Blocked (Stage 8: commit/push/PR not performed)"
+}

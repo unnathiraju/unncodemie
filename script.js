@@ -1,6 +1,22 @@
 const TRANSACTION_STORAGE_KEY = "transactions";
 const TRANSACTION_SCHEMA_VERSION = 1;
 const TRANSACTION_TYPES = ["Expense", "Money Received"];
+const DEFAULT_FILTER_KEY = "all";
+const TRANSACTION_FILTERS = [
+  { key: "all", label: "All", type: null, emptyMessage: null },
+  {
+    key: "income",
+    label: "Income",
+    type: "Money Received",
+    emptyMessage: "No Income transactions found.",
+  },
+  {
+    key: "expenses",
+    label: "Expenses",
+    type: "Expense",
+    emptyMessage: "No Expenses transactions found.",
+  },
+];
 const AMOUNT_PATTERN = /^(?:\d+(?:\.\d{1,2})?|\.\d{1,2})$/;
 
 const parseAmountToPaise = (value) => {
@@ -275,6 +291,8 @@ const formError = document.getElementById("form-error");
 const saveStatus = document.getElementById("save-status");
 const loadError = document.getElementById("load-error");
 const retryLoadButton = document.getElementById("retry-load");
+const historyFilter = document.getElementById("history-filter");
+const transactionFilterSelect = document.getElementById("transaction-filter");
 const fieldErrorElements = {
   amount: document.getElementById("amount-error"),
   type: document.getElementById("type-error"),
@@ -287,6 +305,7 @@ const fieldInputs = {
 };
 
 let transactions = [];
+let activeFilter = DEFAULT_FILTER_KEY;
 let repositoryReady = false;
 let isSaving = false;
 let isLoading = false;
@@ -384,17 +403,47 @@ const createTransactionElement = (transaction) => {
   return item;
 };
 
-const renderTransactions = (nextTransactions, balanceInPaise) => {
-  const list = document.createElement("div");
-  list.className = "transaction-list";
-  nextTransactions.forEach((transaction) => {
-    list.append(createTransactionElement(transaction));
-  });
+const getTransactionFilter = (filterKey) =>
+  TRANSACTION_FILTERS.find(({ key }) => key === filterKey) ||
+  TRANSACTION_FILTERS.find(({ key }) => key === DEFAULT_FILTER_KEY);
 
-  transactionHistory.replaceChildren(list);
+const filterTransactions = (allTransactions, filterKey) => {
+  const filter = getTransactionFilter(filterKey);
+
+  return filter.type === null
+    ? [...allTransactions]
+    : allTransactions.filter(({ type }) => type === filter.type);
+};
+
+const renderBalance = (balanceInPaise) => {
   balanceAmount.textContent = formatINR(balanceInPaise);
   balanceAmount.hidden = false;
-  emptyState.hidden = nextTransactions.length !== 0;
+};
+
+const renderHistory = (allTransactions) => {
+  const filter = getTransactionFilter(activeFilter);
+  const visibleTransactions = filterTransactions(allTransactions, activeFilter);
+
+  let content;
+  if (visibleTransactions.length === 0 && filter.type !== null) {
+    content = document.createElement("p");
+    content.className = "filter-empty";
+    content.textContent = filter.emptyMessage;
+  } else {
+    content = document.createElement("div");
+    content.className = "transaction-list";
+    visibleTransactions.forEach((transaction) => {
+      content.append(createTransactionElement(transaction));
+    });
+  }
+
+  transactionHistory.replaceChildren(content);
+  emptyState.hidden = !(filter.type === null && allTransactions.length === 0);
+};
+
+const renderTransactions = (nextTransactions, balanceInPaise) => {
+  renderHistory(nextTransactions);
+  renderBalance(balanceInPaise);
 };
 
 const renderLoadFailure = (error) => {
@@ -402,6 +451,7 @@ const renderLoadFailure = (error) => {
   saveButton.disabled = true;
   balanceAmount.hidden = true;
   emptyState.hidden = true;
+  showElement(historyFilter, false);
   transactionHistory.replaceChildren();
   loadError.textContent =
     error instanceof Error
@@ -421,12 +471,17 @@ const loadTransactions = () => {
   try {
     const loadedTransactions = transactionRepository.load();
     const loadedBalance = calculateAvailableBalance(loadedTransactions);
+    activeFilter = DEFAULT_FILTER_KEY;
+    if (transactionFilterSelect) {
+      transactionFilterSelect.value = DEFAULT_FILTER_KEY;
+    }
     renderTransactions(loadedTransactions, loadedBalance);
     transactions = loadedTransactions;
     repositoryReady = true;
     saveButton.disabled = false;
     showElement(loadError, false);
     showElement(retryLoadButton, false);
+    showElement(historyFilter, true);
   } catch (error) {
     renderLoadFailure(error);
   } finally {
@@ -525,6 +580,23 @@ if (transactionForm) {
 
 if (retryLoadButton) {
   retryLoadButton.addEventListener("click", loadTransactions);
+}
+
+if (transactionFilterSelect) {
+  transactionFilterSelect.addEventListener("change", () => {
+    if (!repositoryReady || isLoading) {
+      transactionFilterSelect.value = activeFilter;
+      return;
+    }
+
+    const requestedFilter = transactionFilterSelect.value;
+    const nextFilter = getTransactionFilter(requestedFilter).key;
+    if (nextFilter !== requestedFilter) {
+      transactionFilterSelect.value = nextFilter;
+    }
+    activeFilter = nextFilter;
+    renderHistory(transactions);
+  });
 }
 
 loadTransactions();
